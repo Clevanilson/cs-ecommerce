@@ -1,9 +1,14 @@
 services:
-  postgres:
-    image: postgres:alpine
-    environment:
-      - POSTGRES_USER=localdbuser
-      - POSTGRES_PASSWORD=localdbpassword
-      - POSTGRES_DB=ecommerce
-    ports:
-      - "5432:5432"
+    postgres:
+        image: postgres:alpine
+        environment:
+            - POSTGRES_USER=localdbuser
+            - POSTGRES_PASSWORD=localdbpassword
+            - POSTGRES_DB=ecommerce
+        ports:
+            - "5432:5432"
+    queue:
+        image: rabbitmq:4-management
+        ports:
+            - "5672:5672"
+            - "15672:15672"
